@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        body,
+        html {
+            height: 100%;
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            overflow: hidden;
+        }
+
+        .video-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -2;
+        }
+
+        .video-bg video {
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg,
+                    rgba(10, 24, 61, 0.7),
+                    rgba(66, 57, 135, 0.7),
+                    rgba(0, 169, 255, 0.6));
+            z-index: -1;
+        }
+
+        .login-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: linear-gradient(135deg,
+                    rgba(0, 169, 255, 0.65),
+                    rgba(66, 57, 135, 0.85),
+                    rgba(10, 24, 61, 0.95));
+
+            border-radius: 24px;
+            padding: 0;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+            /* border: 2px solid #22b4ff; */
+            color: #ffffff;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .login-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .login-left,
+        .login-right {
+            padding: 32px 28px 28px;
+            flex: 1 1 50%;
+        }
+
+        .login-left {
+            border-right: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .login-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .login-logo img {
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .login-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .login-text {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .form-label {
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .form-control {
+           background-color: #00000030;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0%);
+    color: #ffffff;
+    box-shadow: none;
+    min-height: 48px;
+    font-size: 14px;
+    padding-left: 24px;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        .form-control:focus {
+            background-color: #00000030;
+            color: #ffffff;
+            border-color: rgba(0, 169, 255, 0.9);
+            box-shadow: 0 0 0 0.2rem rgba(0, 169, 255, 0.18);
+            animation: inputFocusPulse 900ms ease-out;
+        }
+
+        input.form-control:-webkit-autofill,
+        input.form-control:-webkit-autofill:hover,
+        input.form-control:-webkit-autofill:focus,
+        input.form-control:-webkit-autofill:active {
+            -webkit-text-fill-color: #ffffff;
+            -webkit-box-shadow: 0 0 0 1000px rgba(0, 0, 0, 0.19) inset;
+            box-shadow: 0 0 0 1000px rgba(0, 0, 0, 0.19) inset;
+            transition: background-color 9999s ease-out 0s;
+            caret-color: #ffffff;
+        }
+
+        @keyframes inputFocusPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 169, 255, 0.0);
+            }
+            45% {
+                box-shadow: 0 0 0 0.32rem rgba(0, 169, 255, 0.28);
+            }
+            100% {
+                box-shadow: 0 0 0 0.2rem rgba(0, 169, 255, 0.18);
+            }
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .password-toggle {
+            position: absolute;
+            top: 70%;
+            right: 18px;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .captcha-box {
+            background: #222;
+            border-radius: 999px;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00ffcc;
+            font-family: "Courier New", monospace;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            width: 134px;
+            min-height: 48px;
+            margin-top: 10px;
+        }
+
+        .btn-login {
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-weight: 500;
+            font-size: 1rem;
+            background: #00a9ff;
+            border: none;
+        }
+
+        .btn-login:hover {
+            background: #0090da;
+        }
+
+        .contact-btn {
+            background-color: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 8px 24px;
+            margin-top: 20px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: #ffffff;
+        }
+
+        @media (max-width: 576px) {
+            .login-title {
+                font-size: 1.4rem;
+            }
+
+            .login-card {
+                flex-direction: column;
+                border-radius: 18px;
+            }
+
+            .login-left {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+                padding-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background video -->
+    <div class="video-bg">
+        <video autoplay muted loop>
+            <!-- Background video placed in assets folder -->
+            <source src="assets/audit-video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <!-- Dark overlay -->
+    <div class="overlay"></div>
+
+    <!-- Login content -->
+    <div class="login-wrapper">
+        <div class="login-card">
+
+            <div class="login-left">
+                <div class="login-logo">
+                    <img src="assets/audit-img1.png" alt="Audit Management System Logo">
+                </div>
+                <h2 class="login-subtitle">Audit Management System</h2>
+                <button class="contact-btn">Contact Us</button>
+            </div>
+
+            <div class="login-right">
+                <h2 class="login-title">LOGIN</h2>
+
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Email/Username*</label>
+                        <input type="text" class="form-control" placeholder="Enter email or username">
+                    </div>
+
+                    <div class="mb-3 position-relative">
+                        <label class="form-label">Password*</label>
+                        <input type="password" class="form-control" id="password" placeholder="Enter password">
+                        <i class="password-toggle fa-regular fa-eye" id="togglePassword"></i>
+                    </div>
+
+                    <div class="mb-4 row g-2 align-items-center">
+                        <div class="col-12 col-md-7">
+                            <label class="form-label">Captcha*</label>
+                            <input type="text" class="form-control" placeholder="Enter text shown">
+                        </div>
+                        <div class="col-8 col-md-3 mt-2 mt-md-4">
+                            <div class="captcha-box">EnT Ft</div>
+                        </div>
+                        <div class="col-4 col-md-2 text-end mt-2 mt-md-4">
+                            <button type="button" class="btn btn-link p-0 text-white text-decoration-none" title="Refresh">
+                                &#10227;
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="d-grid mb-2">
+                        <button type="submit" class="btn btn-login text-white">
+                            &#10132; Login
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS (optional, for future interactions) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+    <script>
+        const passwordInput = document.getElementById('password');
+        const togglePassword = document.getElementById('togglePassword');
+
+        togglePassword.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            if (type === 'password') {
+                togglePassword.classList.remove('fa-eye-slash');
+                togglePassword.classList.add('fa-eye');
+            } else {
+                togglePassword.classList.remove('fa-eye');
+                togglePassword.classList.add('fa-eye-slash');
+            }
+        });
+    </script>
+</body>
+
+</html>
